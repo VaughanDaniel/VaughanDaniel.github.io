@@ -89,7 +89,10 @@ self.addEventListener('fetch', (event) => {
     event.respondWith(
       (async () => {
         try {
-          const fresh = await fetch(request);
+          // The host lets a browser keep the page for 10 minutes, so after a push a
+          // reload still showed the old app. Always ask whether there is a newer one.
+          const fresh = await fetch(request.url, { cache: 'no-cache', credentials: 'same-origin' });
+          if (fresh.redirected) return Response.redirect(fresh.url);
           if (fresh.ok) {
             const cache = await caches.open(SHELL);
             await cache.put('/index.html', fresh.clone());
