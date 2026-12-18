@@ -3,7 +3,7 @@
   <head>
     <meta charset="utf-8" />
     <meta httpEquiv="X-UA-Compatible" content="IE=edge" />
-    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no, viewport-fit=cover, maximum-scale=1" />
     <title>CastLeague</title>
     <!-- The `react-native-web` recommended style reset: https://necolas.github.io/react-native-web/docs/setup/#root-element -->
     <style id="expo-reset">
@@ -51,12 +51,25 @@
         -webkit-touch-callout: none;
         -webkit-tap-highlight-color: transparent;
       }
+      /* Pinching on the map must zoom the map, not the whole page, and a sideways
+         drag must not pull the page or go back a screen (Vaughan, 18 Dec 2026). */
+      html, body {
+        overscroll-behavior: none;
+        touch-action: pan-x pan-y;
+      }
       input, textarea, [contenteditable="true"] {
         -webkit-user-select: text;
         user-select: text;
         -webkit-touch-callout: default;
       }
     </style>
+    <script>
+      /* Safari zooms the whole page on a two-finger pinch even when the map handles it.
+         Its own gesture events are only for that page zoom; the map uses touch events. */
+      ['gesturestart', 'gesturechange', 'gestureend'].forEach(function (n) {
+        document.addEventListener(n, function (e) { e.preventDefault(); }, { passive: false });
+      });
+    </script>
     <script>
       /* Stores the app on the phone so it opens with no signal. See public/sw.js. */
       if ('serviceWorker' in navigator) {
@@ -75,6 +88,6 @@
     </noscript>
     <!-- The root element for your Expo app. -->
     <div id="root"><div id="cl-splash" style="position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px;font-family:-apple-system,BlinkMacSystemFont,Segoe UI,Roboto,sans-serif;color:#5B6B7F"><img src="/icons/icon-192.png" alt="" width="96" height="96" style="border-radius:22px" /><div style="font-size:15px">Loading CastLeague…</div><div style="width:140px;height:4px;border-radius:2px;background:rgba(34,184,230,0.2);overflow:hidden"><div style="width:40%;height:100%;background:#22B8E6;border-radius:2px;animation:cl-load 1.1s ease-in-out infinite"></div></div><style>@keyframes cl-load{0%{transform:translateX(-100%)}100%{transform:translateX(250%)}}</style></div></div>
-  <script src="/_expo/static/js/web/index-fdaebf6c8b9ff09c8d19e10831a43da4.js" defer></script>
+  <script src="/_expo/static/js/web/index-548bfbbe4bc1052e3b3f580f70f7a55f.js" defer></script>
 </body>
 </html>
